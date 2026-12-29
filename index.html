@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moiz Farooqui portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of data scientist Moiz Farooqui. On a black page, a sun made of glowing gold particles changes shape while the visitor scrolls: a neural network, a terrain map, a glass bottle, playing cards, a security camera, a solar panel and a brain. Projects slide past sideways, and a moving strip shows the tools. Covers projects, experience, skills and contact details. Also a developer portfolio, resume site or personal homepage with 3D particles.">
+<meta name="description" content="Moiz Farooqui, data scientist. Machine learning, computer vision and LLM agents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&family=Unbounded:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* To change the colour of the whole site, edit --hot here and GLOW in the script. */
+:root{color-scheme:dark;--bg:#000;--ink:#fff8ec;--soft:#c2b8a8;--rule:#3a3126;--hot:#ffb52e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:#000}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 Onest,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,"Arial Black",Arial,sans-serif;font-weight:600;line-height:1.08;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,66px)}
+p{margin:0}a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:4px;border-radius:6px}
+#sky{position:fixed;inset:0;width:100%;height:100%;display:block}
+main,footer{position:relative}
+.pill{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:25px;border:0;background:var(--hot);color:#000;font:600 17px/1 Onest,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.pill:hover{background:#ffd071}.pill.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px #6b5a40}.pill.line:hover{box-shadow:inset 0 0 0 2px var(--hot)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<style>
+nav{position:fixed;z-index:2;inset:0 0 auto;display:flex;align-items:center;gap:4px clamp(14px,2.2vw,32px);padding:10px max(5vw,16px);background:linear-gradient(#000 30%,#0000);font-weight:500}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}nav a:hover{color:var(--hot)}
+nav a:first-child{font:600 18px Unbounded,Arial,sans-serif;margin-right:auto}
+section{min-height:100vh;min-height:100svh;padding:110px max(5vw,16px) 80px;display:flex;align-items:center}
+.t{width:min(100%,600px)}.r .t{margin-left:auto}
+h1{font-size:clamp(46px,8.4vw,136px);font-weight:700;line-height:.98}
+.say{font-size:clamp(20px,1.9vw,27px);line-height:1.4;max-width:23em;margin-top:28px}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+#top{min-height:calc(100vh - 158px);min-height:calc(100svh - 158px)}#top .t{width:auto}
+#top{background:radial-gradient(circle at 75% 50%,#ff7a1433 0,#ff5a0a1f 24vmin,#0000 62vmin)}
+@media(max-width:480px){nav{font-size:15px;gap:4px 13px}nav a:first-child{font-size:16px}}
+</style>
+<nav aria-label="Main"><a href="#top">Moiz</a><a href="#about">About</a><a href="#work">Projects</a><a href="#path">Path</a><a href="#contact">Contact</a></nav>
+<main>
+<section id="top" data-shape="sun"><div class="t">
+<h1>Moiz<br>Farooqui</h1>
+<p class="say">Data scientist. I build machine learning, computer vision and LLM agents, and take them into production.</p>
+<div class="go"><a class="pill" href="#work">See my projects</a><a class="pill line" href="#contact">Get in touch</a></div>
+</div></section>
+<div class="belt" id="skills" role="group" aria-label="Skills and tools"></div>
+
+<style>
+.meta{color:var(--soft);margin-top:14px}
+.meta+p,.t h2+p{margin-top:22px}
+.nums{display:flex;flex-wrap:wrap;gap:22px 34px;margin:32px 0 0}
+.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end;max-width:172px}.nums div:only-child{max-width:360px}.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 30px}.four div{max-width:none}
+.nums dd{margin:0;font:600 clamp(28px,2.9vw,42px)/1.1 Unbounded,Arial,sans-serif;letter-spacing:-.02em;color:var(--hot)}
+.nums dt{color:var(--soft);font-size:16px;line-height:1.4;margin-top:6px}
+.use{color:var(--soft);font-size:16px;margin-top:26px}
+.t .pill{margin-top:26px}.t .go .pill,.t .pill:first-child{margin-top:0}
+.story p+p{margin-top:16px}
+.belt{overflow:hidden;padding:18px 0 20px;background:linear-gradient(#0000,#000 40%,#000 60%,#0000)}
+.belt div{display:flex;width:max-content;animation:roll 70s linear infinite}
+.belt div+div{animation:roll 90s linear infinite reverse;margin-top:12px}
+.belt:hover div,.belt.still div{animation-play-state:paused}
+.belt ul{display:flex;list-style:none;margin:0;padding:0}
+.belt li{display:flex;align-items:center;white-space:nowrap;font:600 clamp(20px,2vw,29px)/1.2 Unbounded,Arial,sans-serif;letter-spacing:-.02em}
+.belt li::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--hot);margin-inline:clamp(18px,2vw,30px)}
+.belt div+div li{font:500 clamp(16px,1.3vw,19px)/1.2 Onest,Arial,sans-serif;letter-spacing:0;color:var(--soft)}
+.belt div+div li::after{width:5px;height:5px}
+@keyframes roll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.belt div{width:auto;padding-inline:max(5vw,16px)}.belt ul{flex-wrap:wrap;row-gap:10px}.belt ul+ul{display:none}}
+@media(max-width:820px),(max-aspect-ratio:21/20){
+ #top{background:radial-gradient(circle at 50% 30%,#ff7a1430 0,#ff5a0a1c 24vmin,#0000 60vmin)}
+ section{padding-inline:0;padding-block:0;align-items:flex-end}
+ .t,#top .t,.r .t{width:100%;margin:54vh 0 0;margin-top:54svh;padding:56px max(5vw,16px) 60px;background:linear-gradient(#0000,#000 56px)}
+ #top .t{margin-top:45vh;margin-top:45svh;padding-top:44px}#top .say{margin-top:20px}#top .go{margin-top:24px}
+}
+</style>
+<section class="r" id="about" data-shape="net"><div class="t story">
+<h2>About me</h2>
+<p>I trained as an electrical engineer. In my first job I set up automated machine monitoring and built dashboards in Qlik Sense. That work was my way into data, and in 2023 I began a master's in Data Science.</p>
+<p>In 2024 I joined Reon Energy as a performance analyst, finding problems and trends in site data. I then moved into data science there. I built forecasting, anomaly detection and predictive maintenance models and took them from design to production on AWS. I also built SPARK Sense, an LLM system that turns raw data into insights.</p>
+<p>Now I'm in Germany for my M.Sc. in Artificial Intelligence and Data Science at Deggendorf Institute of Technology, building computer vision models and LLM agents. In 2026 I led the modeling for our team in the Krones Vision AI Challenge, and my team was the runner-up in an AI agent hackathon.</p>
+<p>I speak English (C1), Urdu and German (A1, working on A2).</p>
+<dl class="nums four"><div><dt>years in AI and data science, with models in production</dt><dd>2+</dd></div><div><dt>F1 score at Krones, 3rd on the public leaderboard</dt><dd>0.973</dd></div><div><dt>place, runner-up in an AI agent hackathon</dt><dd>2nd</dd></div><div><dt>documents a day through my serverless data pipeline on AWS</dt><dd>2M+</dd></div></dl>
+</div></section>
+
+<style>
+#work{display:block;padding:0;min-height:0;position:relative}
+.stage{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:100vh;min-height:100svh;padding:66px 0 10px}
+.track{display:flex;align-items:center;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:max(5vw,16px);padding-inline:max(5vw,16px);scrollbar-width:none;flex:1}
+.track::-webkit-scrollbar{display:none}
+.panel{flex:none;scroll-snap-align:start;display:grid;grid-template-columns:min(600px,52vw) min(40vw,560px);align-items:center}
+.panel.intro{display:block;width:min(58vw,860px)}
+.intro h2{font-size:clamp(46px,8vw,124px);font-weight:700}
+.intro p{font-size:clamp(19px,1.8vw,25px);line-height:1.4;max-width:23em;margin-top:24px}
+.card{background:#0c0906;border:1px solid #453a2b;border-radius:24px;padding:30px 32px 32px;font-size:17px;line-height:1.55}
+.card h3{font-size:clamp(23px,2.3vw,32px)}
+.card .meta{margin-top:10px;font-size:16px}.card .meta+p{margin-top:16px}
+.card .nums{margin-top:20px;gap:16px 30px}.card .nums dd{font-size:clamp(25px,2.2vw,33px)}.card .nums dt{font-size:15px;margin-top:4px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:22px 0 0;padding:0}
+.tools li{border:1px solid #7a6545;border-radius:9px;padding:5px 11px;font-size:15px;line-height:1.35;color:#ffe3b3;background:#1a130a}
+.card .pill{margin-top:20px;min-height:46px}.nb{white-space:nowrap}
+.ctl{display:flex;align-items:center;gap:12px;padding:8px max(5vw,16px) 0;font-weight:500;color:var(--soft)}
+.ctl button{width:46px;height:46px;border-radius:50%;border:2px solid #6b5a40;background:#000;color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
+.ctl button:hover{border-color:var(--hot)}.ctl button:disabled{opacity:.35;cursor:default}
+.ctl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.pin .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}
+.pin .track{overflow:visible;scroll-snap-type:none;width:max-content;will-change:transform}
+.swipe{display:none}#work:not(.pin) .swipe{display:inline}#work:not(.pin) .slide{display:none}
+@media(max-width:820px),(max-aspect-ratio:21/20){
+ .stage{justify-content:flex-end;min-height:0;padding-top:36vh;padding-top:36svh}
+ .track{align-items:flex-end;flex:none}
+ .panel{display:block;width:min(84vw,600px);margin-right:16px}.panel.intro{width:min(72vw,520px);align-self:center}
+ .card{padding:22px 22px 24px;font-size:16px}.card .nums{gap:12px 22px}
+ .pin .stage{padding-top:66px}
+}
+@media(max-width:480px){.card .nums div:not(:only-child){max-width:132px}}
+</style>
+<section id="work"><div class="stage"><div class="track" tabindex="-1">
+<div class="panel intro" data-shape="flow"><h2>Projects</h2><p>Six projects, from AI systems in production to a competition and a hackathon. <span class="slide">Keep scrolling and they slide past.</span><span class="swipe">Swipe or use the arrows.</span></p></div>
+
+<div class="panel" data-shape="wave"><article class="card">
+<h3>SPARK Sense</h3><p class="meta">An LLM for energy sites, Reon Energy</p>
+<p>Renewable sites never stop sending readings. SPARK Sense uses open-source LLMs on AWS to turn that telemetry into operational insights within seconds.</p>
+<dl class="nums"><div><dt>less operations center activity with the SPARK Insites Engine, which I also developed</dt><dd>60%</dd></div></dl>
+<ul class="tools"><li>Open-source LLMs</li><li>AWS</li><li>Python</li><li>Telemetry data</li></ul>
+</article></div>
+
+<div class="panel" data-shape="land"><article class="card">
+<h3>AI Treasure Hunter</h3><p class="meta">A hybrid LLM agent, built in a <span class="nb">6-hour</span> hackathon by a team of 2</p>
+<p>The agent explores an unknown map and brings treasure home before its steps run out. <span class="nb">Qwen 3.6-35B</span> picks the next area, and a planner finds the way with Dijkstra's algorithm. If an LLM reply is unusable, the planner decides alone.</p>
+<dl class="nums"><div><dt>place in the hackathon</dt><dd>2nd</dd></div></dl>
+<ul class="tools"><li>Python</li><li>Qwen 3.6-35B</li><li>LLM agents</li><li>Prompt engineering</li><li>Structured JSON output</li><li>Guardrails</li><li>Dijkstra</li><li>Bayesian estimation</li></ul>
+</article></div>
+
+<div class="panel" data-shape="bottle"><article class="card">
+<h3>Krones Vision AI Challenge</h3><p class="meta">Industrial defect inspection, modeling lead in a team of 3</p>
+<p>Can this glass bottle be used again? I trained EffuseNeXt, an ensemble of EfficientNet and ConvNeXt, on about 35,000 images. Built with Claude Code.</p>
+<dl class="nums"><div><dt>F1 score</dt><dd>0.973</dd></div><div><dt>public leaderboard, 7th private</dt><dd>3rd</dd></div><div><dt>per image</dt><dd>~60 ms</dd></div></dl>
+<ul class="tools"><li>PyTorch</li><li>EfficientNet</li><li>ConvNeXt</li><li>Ensemble learning</li><li>ONNX (FP32)</li><li>Claude Code</li></ul>
+<a class="pill line" href="https://github.com/MoizFarooquiDev/EffuseNeXt-Krones-Challenge">View on GitHub</a>
+</article></div>
+
+<div class="panel" data-shape="cards"><article class="card">
+<h3>PokerEye</h3><p class="meta">Real-time card detection, team of 3</p>
+<p>A camera that recognizes playing cards in real time. We built our own dataset, labeled it on the Ultralytics platform and trained YOLOv8 to tell all 52 cards apart. Then we quantized the model so that it is small and fast enough for a Raspberry Pi. Everything runs on the device, without the cloud.</p>
+<dl class="nums"><div><dt>card classes</dt><dd>52</dd></div></dl>
+<ul class="tools"><li>YOLOv8</li><li>Ultralytics</li><li>Python</li><li>Data annotation</li><li>Quantization</li><li>Raspberry Pi</li><li>IMX500 camera</li></ul>
+</article></div>
+
+<div class="panel" data-shape="camera"><article class="card">
+<h3>AI <span class="nb">Site-Safety</span> Cameras</h3><p class="meta">Real-time safety alarms, Reon Energy</p>
+<p>Live cameras spot missing helmets, masks and gloves, intrusions, fire and smoke. The service I built receives every detection, marks it on the image, stores it in the cloud and raises an alarm in real time.</p>
+<dl class="nums"><div><dt>alert types handled</dt><dd>47</dd></div><div><dt>fewer PPE violations</dt><dd>~90%</dd></div></dl>
+<ul class="tools"><li>YOLOv8</li><li>FastAPI</li><li>Pydantic</li><li>Docker</li><li>AWS S3</li><li>AWS SQS</li><li>boto3</li><li>pytest</li></ul>
+</article></div>
+
+<div class="panel" data-shape="panel"><article class="card">
+<h3>Soiling Prediction</h3><p class="meta">Forecasting dust on solar panels, Reon Energy</p>
+<p>Dirty panels produce less power. This pipeline learns how each plant performs, combines that with weather data to forecast soiling, and estimates the energy lost if nobody cleans the panels.</p>
+<dl class="nums"><div><dt>better plant efficiency</dt><dd>25%</dd></div></dl>
+<ul class="tools"><li>Python</li><li>pandas</li><li>pvlib</li><li>Machine learning</li><li>OpenWeather API</li><li>Open-Meteo API</li><li>Elasticsearch</li><li>AWS SQS</li><li>AWS EC2</li></ul>
+</article></div>
+</div>
+<div class="ctl"><button id="prev" type="button" aria-label="Previous project"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next" type="button" aria-label="Next project"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span id="where" aria-live="polite">6 projects</span></div>
+</div></section>
+
+<style>
+.steps{list-style:none;margin:34px 0 0;padding:0}
+.steps li{padding:18px 0;border-top:1px solid var(--rule)}
+.steps h3{font-size:19px;font-weight:500;letter-spacing:-.01em;line-height:1.3}
+.steps span{color:var(--hot);display:block;font-size:16px}
+.steps p{color:var(--soft);font-size:17px;line-height:1.5;margin-top:4px}
+</style>
+<section class="r" id="path" data-shape="brain"><div class="t">
+<h2>My path</h2>
+<ol class="steps">
+<li><span>2026 to 2028</span><h3>M.Sc. AI and Data Science</h3><p>Deggendorf Institute of Technology, Germany. Computer vision, machine learning and LLM agents.</p></li>
+<li><span>Jul 2024 to Oct 2026</span><h3>Performance Analyst, then Data Scientist, Reon Energy</h3><p>From finding trends in site data to building machine learning models, LLM systems and data pipelines on AWS.</p></li>
+<li><span>2023 to 2025</span><h3>M.S. Data Science</h3><p>NUCES FAST, Pakistan. Deep learning, NLP and generative AI, with a thesis on restoring sand-degraded images using a Vision Transformer.</p></li>
+<li><span>Jan 2022 to Jul 2024</span><h3>Executive Engineer, FPCL</h3><p>Automated machine monitoring and Qlik Sense dashboards for maintenance data.</p></li>
+<li><span>2017 to 2021</span><h3>B.E. Electrical Engineering</h3><p>NED University, Karachi</p></li>
+</ol>
+</div></section>
+
+<style>
+#contact{align-items:flex-start;justify-content:center;text-align:center;padding-top:20vh}
+#contact .t{width:min(100%,900px);margin:0;background:none}
+.mail{display:inline-block;margin:26px 0 0;font:500 clamp(17px,2.7vw,36px)/1.3 Unbounded,Arial,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+#contact .go{justify-content:center}#contact .pill.line{background:#000}
+footer{padding:0 16px 24px;text-align:center;font-size:15px;color:#fff8ec}
+footer span{background:#000c;padding:6px 14px;border-radius:16px}
+</style>
+<section id="contact" data-shape="dawn"><div class="t">
+<h2>Get in touch</h2>
+<a class="mail" href="mailto:moizfarooqui221@gmail.com">moizfarooqui221@gmail.com</a>
+<div class="go"><button class="pill" id="copy" type="button">Copy email address</button><a class="pill line" href="https://www.linkedin.com/in/moizfarooqui1998">LinkedIn</a><a class="pill line" href="https://github.com/MoizFarooquiDev">GitHub</a></div>
+</div></section>
+</main>
+<footer><span>Muhammad Moiz Uddin Farooqui, 2026</span></footer>
+
+<script>
+{
+/* Particle colours from coolest to hottest, as red, green, blue from 0 to 1. */
+const GLOW=[[.42,.10,.01],[1,.36,.05],[1,.68,.20],[1,.94,.80]];
+
+const cv=document.getElementById('sky'),gl=cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance'});
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const tall=matchMedia('(max-width:820px),(max-aspect-ratio:21/20)');
+const N=innerWidth<700?11000:20000,TAU=Math.PI*2;
+
+/* ---------- Shapes. Each point is x, y, z and heat (0 dim, 1 white hot). ---------- */
+let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647,S=(a=1)=>(R()-.5)*2*a;
+const ball=(r)=>{const u=S(),a=R()*TAU,s=Math.sqrt(1-u*u);return[s*Math.cos(a)*r,u*r,s*Math.sin(a)*r]};
+const mixOf=parts=>{const sum=parts.reduce((s,p)=>s+p[0],0),out=new Float32Array(N*4);for(let i=0;i<N;i++){let k=R()*sum,j=0;while(k>parts[j][0]&&j<parts.length-1)k-=parts[j++][0];out.set(parts[j][1](),i*4)}return out};
+const wire=(lines,jit=.006)=>{const L=lines.map(([a,b])=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])),sum=L.reduce((x,y)=>x+y,0);return()=>{let k=R()*sum,i=0;while(k>L[i]&&i<L.length-1)k-=L[i++];const[a,b,h]=lines[i],t=R();return[0,1,2].map(c=>a[c]+(b[c]-a[c])*t+S(jit)).concat(h)}};
+const path=(pts,h)=>pts.slice(1).map((p,i)=>[pts[i],p,h]);
+const turn=(p,a,x,y,z)=>{const c=Math.cos(a),s=Math.sin(a);return[p[0]*c-p[1]*s+x,p[0]*s+p[1]*c+y,p[2]+z,p[3]]};
+const inside=(f,h)=>()=>{for(;;){const x=S(1.2),y=S(1.2);if(f(x,y))return[x,y,S(.03),h]}};
+
+const unit=v=>{const l=Math.hypot(...v);return v.map(c=>c/l)};
+/* Slow swirls of hot and cool gas on the surface, 0 to 1. */
+const gas=(x,y,z)=>{let v=0;for(const[f,k]of[[2.3,.5],[4.9,.3],[9.7,.2]])v+=k*Math.sin(x*f+2.1*Math.sin(y*f*.8+1))*Math.cos(y*f*1.1+1.7*Math.sin(z*f*.9));return .5+.5*Math.max(-1,Math.min(1,v*1.7))};
+const sun=()=>{
+  const arcs=Array.from({length:70},()=>{const c=ball(1),t=ball(1),big=R()<.16;return[c,t,big?.14+R()*.14:.03+R()*.07,big?.1+R()*.08:.03+R()*.06]});
+  return mixOf([
+    [.74,()=>{for(;;){const p=ball(1),h=gas(...p);if(R()<.18+h*h){const r=.86+h*.02+S(.008);return[p[0]*r,p[1]*r,p[2]*r,Math.min(1,.2+h*.8+R()*.12)]}}}],
+    [.12,()=>{const[c,t,h,w]=arcs[R()*arcs.length|0],a=R()*Math.PI,o=Math.cos(a)*w,q=unit(c.map((v,i)=>v+t[i]*o)),f=Math.sin(a),r=.86+f*h,k=.004+f*.012;return[q[0]*r+S(k),q[1]*r+S(k),q[2]*r+S(k),.62-f*.25+R()*.15]}],
+    [.14,()=>{const p=ball(1),ray=.5+.5*Math.sin(Math.atan2(p[1],p[0])*17+Math.sin(p[2]*6)*2),r=.87-Math.log(1-R()*.97)*(.035+.09*ray);return[p[0]*r,p[1]*r,p[2]*r,.1+.35*Math.exp(-(r-.87)*9)]}]]);
+};
+/* The upper edge of a huge sun, for the last screen. */
+const dawn=()=>mixOf([
+  [.72,()=>{const a=Math.PI*(.5+S(.42)),d=Math.min(1.4,-Math.log(1-R()*.995)*.3),r=.86+S(.004),p=[Math.cos(a)*Math.cos(d)*r,Math.sin(a)*Math.cos(d)*r,Math.sin(d)*r];return[p[0],p[1],p[2]*.08,Math.min(1,.18+gas(p[0]*2.4,p[1]*2.4,p[2]*2.4)*.6+Math.exp(-d*7)*.6)]}],
+  [.28,()=>{const a=Math.PI*(.5+S(.42)),r=.86-Math.log(1-R()*.98)*.045;return[Math.cos(a)*r,Math.sin(a)*r,S(.05),.08+.8*Math.exp(-(r-.86)*24)]}]]);
+const net=()=>{
+  const layers=[5,8,10,8,4].map((n,l)=>Array.from({length:n},(_,i)=>{const a=i/n*TAU+l*.5,r=.28+n*.058;return[(l-2)*.56,Math.cos(a)*r,Math.sin(a)*r]}));
+  const links=[],hot=[];
+  layers.slice(1).forEach((B,l)=>B.forEach(b=>layers[l].forEach(a=>{const q=R();if(q<.55)links.push([a,b,.12+R()*.2]);else if(q<.63)hot.push([a,b,.8])})));
+  const nodes=layers.flat();
+  return mixOf([[.42,wire(links,.003)],[.2,wire(hot,.006)],[.38,()=>{const n=nodes[R()*nodes.length|0],p=ball(.055*Math.cbrt(R()));return[n[0]+p[0],n[1]+p[1],n[2]+p[2],.7+R()*.3]}]]);
+};
+const wave=()=>mixOf([
+  [.86,()=>{const x=S(1.75),z=Math.round(S(17))/17*1.15,k=Math.exp(-((x-.45)**2)*26-((z-.1)**2)*10);return[x,k*.85-.12,z,Math.min(1,.16+k*1.1+R()*.12)]}],
+  [.14,()=>{const x=.45+S(.2),z=.1+S(.3),k=Math.exp(-((x-.45)**2)*26-((z-.1)**2)*10);return[x,k*.85-.12+R()*.05,z,.6+k*.4]}]]);
+const land=()=>{
+  const n=11,s=.2,H=(i,j)=>{const v=Math.sin(i*.9+1)*Math.cos(j*.8)+Math.sin(i*.4+j*.6);return v>1.05?.34:v>.35?.16:v<-.9?-.1:.04};
+  const c=i=>(i-(n-1)/2)*s,edge=[],q=s*.46;
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++){const h=H(i,j),x=c(i),z=c(j),t=h>.3?.62:h>.1?.36:h<0?.1:.24,p=[[x-q,h,z-q],[x+q,h,z-q],[x+q,h,z+q],[x-q,h,z+q]];
+    p.forEach((a,k)=>{edge.push([a,p[(k+1)%4],t]);if(h>.1)edge.push([a,[a[0],0,a[2]],t*.6])})}
+  const way=[[1,9],[2,9],[3,9],[3,8],[3,7],[4,7],[5,7],[5,6],[5,5],[6,5],[7,5],[7,4],[7,3]].map(([i,j])=>[c(i),H(i,j)+.035,c(j)]),g=[c(7),.78,c(3)],a=.24;
+  const V=[[0,1.35*a,0],[0,-1.35*a,0],[a,0,0],[0,0,a],[-a,0,0],[0,0,-a]].map(v=>v.map((k,i)=>k+g[i])),ge=[];
+  for(let k=2;k<6;k++){const b=V[k==5?2:k+1];ge.push([V[0],V[k],1],[V[1],V[k],1],[V[k],b,1])}
+  return mixOf([[.6,wire(edge,.004)],[.12,wire(path(way,1),.012)],[.13,wire(ge,.006)],[.07,()=>{const k=2+(R()*4|0),A=V[R()<.5?0:1],B=V[k],C=V[k==5?2:k+1];let u=R(),v=R();if(u+v>1){u=1-u;v=1-v}return[0,1,2].map(i=>A[i]+(B[i]-A[i])*u+(C[i]-A[i])*v).concat(.5)}],[.08,()=>{const y=R();return[g[0]+S(.02),y*.5+.05,g[2]+S(.02),.5*y]}]]);
+};
+const bottle=()=>{
+  const r=y=>y<-.96?.33:y<.12?.36:y<.56?.36-.225*(t=>t*t*(3-2*t))((y-.12)/.44):y<.98?.135-.015*(y-.56):.165,put=(y,a,h,k=1)=>[Math.cos(a)*r(y)*k,y,Math.sin(a)*r(y)*k,h];
+  const crack=[[1.4,.02],[1.5,-.1],[1.36,-.2],[1.56,-.33],[1.42,-.44],[1.62,-.58]],crackB=[[1.56,-.33],[1.76,-.38],[1.84,-.5]],on=list=>path(list.map(([a,y])=>put(y,a,1,1.01).slice(0,3)),1);
+  return mixOf([
+    [.62,()=>{for(;;){const y=-1+R()*2.12;if(R()*.37<r(y))return put(y,R()*TAU,.14+R()*.2+(y>.98?.4:0))}}],
+    [.09,()=>put(-1+R()*2,-.6+S(.05),.75)],[.05,()=>put(-1+R()*2,2.4+S(.03),.6)],
+    [.06,()=>put([-1,1.12,.98,-.62,.02][R()*5|0],R()*TAU,.7)],
+    [.08,wire([...on(crack),...on(crackB)],.009)],
+    [.1,()=>{const a=R()*TAU,k=.62+S(.012);return[Math.cos(a)*k,-.28+S(.006),Math.sin(a)*k,.95]}]]);
+};
+const heart=(x,y)=>(x*x+y*y-1)**3-x*x*y**3<=0;
+const suits=[(x,y)=>Math.abs(x)/.72+Math.abs(y)<=1,
+  (x,y)=>heart(x*1.12,-(y-.12)*1.12)||(y<-.3&&y>-1.05&&Math.abs(x)<.07+.36*((-y-.3)/.75)**2),
+  (x,y)=>Math.hypot(x,y-.44)<.42||Math.hypot(x-.45,y+.14)<.42||Math.hypot(x+.45,y+.14)<.42||(y<-.1&&y>-1&&Math.abs(x)<.07+.34*((-y-.1)/.9)**2)];
+const cards=()=>{
+  const w=.46,h=.66,c=.08,at=[[.24,-.86,-.06,-.22],[0,0,.04,.16],[-.24,.86,-.06,-.22]],out=[];
+  const rim=[];for(let q=0;q<4;q++)for(let k=0;k<=5;k++){const a=(q+k/5)*Math.PI/2,sx=q==0||q==3?1:-1,sy=q<2?1:-1;rim.push([sx*(w-c)+Math.cos(a)*c,sy*(h-c)+Math.sin(a)*c,0])}rim.push(rim[0]);
+  at.forEach(([a,x,y,z],i)=>{const rimOf=wire(path(rim,i==1?.8:.5),.005),suit=inside(suits[i],i==1?1:.6),pip=inside(suits[i],.7);
+    out.push([.1,()=>turn(rimOf(),a,x,y,z)],[i==1?.14:.09,()=>{const p=suit();return turn([p[0]*.24,p[1]*.24,p[2]*.3,p[3]],a,x,y,z)}],
+      [.025,()=>{const p=pip(),s=R()<.5?1:-1;return turn([(p[0]*.055-w+.1)*s,(p[1]*.055+h-.12)*s,0,p[3]],a,x,y,z)}],[.055,()=>turn([S(w),S(h),0,.1],a,x,y,z)])});
+  const b=[],W=.58,H=.79,l=.2;for(const i of[-1,1])for(const j of[-1,1])b.push([[i*W,j*H,.2],[i*(W-l),j*H,.2],1],[[i*W,j*H,.2],[i*W,j*(H-l),.2],1]);
+  out.push([.11,wire(b.map(([p,q,t])=>[[p[0],p[1]+.04,p[2]],[q[0],q[1]+.04,q[2]],t]),.009)]);return mixOf(out);
+};
+const panel=()=>{
+  const a=.62,W=1.25,H=.78,to=(u,v,k=0)=>[u,v*Math.cos(a)+k*Math.sin(a)*.5-.2,-v*Math.sin(a)+k*Math.cos(a)],L=[];
+  for(let i=0;i<=8;i++)L.push([to(-W+i*W/4,-H),to(-W+i*W/4,H),i%4?.42:.85]);for(let j=0;j<=5;j++)L.push([to(-W,-H+j*H*.4),to(W,-H+j*H*.4),j%5?.42:.85]);
+  const legs=[[to(-.8,-.2),[-.8,-1.15,0],.4],[to(.8,-.2),[.8,-1.15,0],.4],[to(-.8,.6),[-.8,-1.15,0],.3],[to(.8,.6),[.8,-1.15,0],.3]];
+  const dune=u=>-H+.42+.2*Math.sin(u*2.4+.6)+.1*Math.sin(u*5);
+  return mixOf([[.4,wire(L,.004)],[.06,wire(legs,.007)],[.16,()=>[...to(S(W),S(H)),.12+R()*.1]],
+    [.2,()=>{const u=S(W),d=dune(u),v=-H+R()*(d+H);return[...to(u,v,.015+R()*.05),.2+R()*.2]}],[.04,()=>{const u=S(W);return[...to(u,dune(u)+S(.012),.04),.75]}],
+    [.12,()=>{const p=ball(.2);return[p[0]+.95,p[1]+.98,p[2]-.35,.75+R()*.25]}],[.02,()=>{const p=ball(.22+R()*.2);return[p[0]+.95,p[1]+.98,p[2]-.35,.3]}]]);
+};
+/* Streams of particles running sideways, for the start of the projects. */
+const flow=()=>{const L=Array.from({length:26},(_,i)=>({y:(i-12.5)*.035,p:R()*TAU,f:.8+R()*.9,a:.05+R()*.16,z:S(.5),h:R()<.22?.85:.16+R()*.3}));
+  return mixOf([[1,()=>{const l=L[R()*L.length|0],x=S(3.3);return[x,l.y+Math.sin(x*l.f+l.p)*l.a+S(.006),l.z+Math.cos(x*.9+l.p)*.2,l.h]}]])};
+/* A brain seen from the side. The folds are drawn as glowing lines over a dim surface. */
+const brain=()=>{
+  const fold=(x,y,z)=>{const a=x+.15*Math.sin(y*6.3+z*3)+.05*Math.sin(y*14+x*5),b=y+.15*Math.sin(x*5.7-z*3)+.05*Math.sin(x*13+1);
+    return Math.sin(a*13+2.1*Math.sin(b*7.4)+.7*Math.sin(b*12+a*4))};
+  const lit=(x,y,z)=>{const k=Math.abs(fold(x,y,z));return k<.2?.58+(.2-k)*2+R()*.1:R()<.13?.1+R()*.22:0};
+  const main=()=>{for(;;){
+    const p=ball(1);if(p[2]<-.02&&R()<.86)continue;
+    let X=p[0]*.95,Y=p[1]*.64,Z=p[2]*.6;if(Y<-.12){if(R()<.4)continue;Y=-.12+(Y+.12)*.62-.05*Math.sin(X*5)}
+    Y-=X<0?X*X*.16:X*X*.05;
+    const h=Math.abs(p[2])<.1?.42+R()*.3:lit(X,Y,Z);if(!h)continue;const r=1-.05*Math.max(0,1-Math.abs(fold(X,Y,Z))*2.5);return[X*r,Y*r+.17,Z*r,h]}};
+  const lobe=()=>{for(;;){const p=ball(1);if(p[2]<-.02&&R()<.86)continue;
+    const X=p[0]*.46,Y=p[1]*.19+p[0]*.05,Z=p[2]*.2,h=p[1]>.75?0:lit(X*1.1+.3,Y*1.5+.2,Z);if(h)return[X+.2,Y-.23,Z+.36,h]}};
+  const small=()=>{for(;;){const p=ball(1),k=Math.sin(p[1]*22+p[0]*2.5);if(p[2]<-.02&&R()<.8)continue;if(Math.abs(k)<.3)return[p[0]*.3-.55,p[1]*.19-.36,p[2]*.38,.42+R()*.2];if(R()<.12)return[p[0]*.3-.55,p[1]*.19-.36,p[2]*.38,.12]}};
+  const stem=()=>{const t=R(),a=R()*TAU,r=.105-.03*t;return[-.2-.16*t+Math.cos(a)*r,-.32-.5*t,Math.sin(a)*r,.14+R()*.24]};
+  return mixOf([[.75,main],[.12,lobe],[.09,small],[.04,stem]]);
+};
+/* A security camera that has found a person wearing a helmet. */
+const camera=()=>{
+  const a=-.5,ux=Math.cos(a),uy=Math.sin(a),at=(u,v,z)=>[-.62+u*ux-v*uy,.58+u*uy+v*ux,z],w=.36,h=.15,d=.15,E=[];
+  for(const u of[-w,w])for(const[v,z,v2,z2]of[[-h,-d,h,-d],[h,-d,h,d],[h,d,-h,d],[-h,d,-h,-d]])E.push([at(u,v,z),at(u,v2,z2),.72]);
+  for(const v of[-h,h])for(const z of[-d,d])E.push([at(-w,v,z),at(w,v,z),.72]);
+  for(const z of[-d-.03,d+.03])E.push([at(-w*.6,h+.05,z),at(w+.14,h+.05,z),.9]);E.push([at(w+.14,h+.05,-d-.03),at(w+.14,h+.05,d+.03),.9]);
+  const arm=[[at(-.12,h,0),[-.78,.98,0],.6],[at(-.05,h,0),[-.71,.98,0],.6],[[-.95,.98,-.16],[-.55,.98,-.16],.6],[[-.55,.98,-.16],[-.55,.98,.16],.6],[[-.55,.98,.16],[-.95,.98,.16],.6],[[-.95,.98,.16],[-.95,.98,-.16],.6]];
+  const ring=(r,u,t)=>()=>{const q=R()*TAU;return[...at(u,Math.cos(q)*r,Math.sin(q)*r),t]};
+  const X=.52,seg=(px,py,ax,ay,bx,by,r)=>{const dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/(dx*dx+dy*dy||1)));return Math.hypot(px-ax-dx*t,py-ay-dy*t)<r};
+  const body=(x,y)=>Math.hypot(x,y-.03)<.088||seg(x,y,0,-.17,0,-.42,.125)||seg(x,y,-.15,-.17,-.21,-.45,.042)||seg(x,y,.15,-.17,.21,-.45,.042)||seg(x,y,-.065,-.5,-.075,-.92,.052)||seg(x,y,.065,-.5,.075,-.92,.052);
+  const hat=(x,y)=>(Math.hypot(x,(y-.075)*1.02)<.128&&y>.075)||(Math.abs(x)<.165&&y>.052&&y<.08);
+  const fill=(f,t)=>()=>{for(;;){const x=S(.3),y=-1+R()*1.25;if(f(x,y))return[X+x,y,S(.05),t]}};
+  const B=[X-.32,X+.32,-1.03,.29],F=[],l=.15;for(const x of[0,1])for(const y of[2,3]){const p=[B[x],B[y],0];F.push([p,[p[0]+(x?-l:l),p[1],0],1],[p,[p[0],p[1]+(y==3?-l:l),0],1])}
+  const eye=at(w+.02,0,0),beam=[[eye,[B[0],B[3],0],.2],[eye,[B[1],B[3],0],.2],[eye,[B[0],B[2],0],.2],[eye,[B[1],B[2],0],.2]];
+  return mixOf([[.17,wire(E,.005)],[.05,wire(arm,.006)],[.07,()=>at(S(w),R()<.5?h:-h,S(d)).concat(.2)],[.04,ring(.105,w+.01,1)],[.03,ring(.055,w+.01,.95)],
+    [.24,fill(body,.42)],[.1,fill(hat,1)],[.12,wire(F,.008)],[.08,wire(beam,.004)],[.1,()=>{const t=Math.sqrt(R()),x=B[0]+R()*(B[1]-B[0]),y=B[2]+R()*(B[3]-B[2]);return[eye[0]+(x-eye[0])*t,eye[1]+(y-eye[1])*t,S(.03),.06+R()*.12]}]]);
+};
+
+/* yaw speed, yaw swing, start yaw, pitch, wave, size, half width */
+const SHAPES={sun:[sun,.1,0,0,.25,0,.98,1],net:[net,0,.55,.1,.14,0,.72,1.4],flow:[flow,0,.05,0,.1,.7,1,0],wave:[wave,0,.2,-.2,.5,1,.78,1.75],land:[land,0,.3,.7,.6,0,.84,1.35],bottle:[bottle,0,.75,0,.12,0,.84,.7],cards:[cards,0,.42,0,.05,0,.84,1.4],camera:[camera,0,.3,-.05,.04,0,.95,1.05],panel:[panel,0,.35,-.35,.14,0,.84,1.4],brain:[brain,0,.38,0,.06,0,1,1.1],dawn:[dawn,0,.06,0,0,0,2.6,0]};
+
+/* ---------- Page: which section and which project is in view ---------- */
+const $=q=>document.querySelector(q),work=$('#work'),stage=$('.stage'),track=$('.track'),panels=[...document.querySelectorAll('.panel')],cardsIn=panels.slice(1);
+const areas=['#top','#about','#work','#path','#contact'].map($),stops=[],first=[];
+areas.forEach(el=>{first.push(stops.length);(el==work?panels:[el]).forEach(p=>stops.push({el:p,name:p.dataset.shape,area:el,right:!el.classList.contains('r')}))});
+const lastOf=k=>(first[k+1]??stops.length)-1,W0=areas.indexOf(work);
+let W=innerWidth,H=innerHeight,edges=[],off=[],span=0,topY=0,pin=false,shift=0,sub=0,shown=-1;
+const measure=()=>{
+  work.classList.remove('pin');work.style.height='';track.style.transform='';
+  W=innerWidth;H=innerHeight;
+  const tallest=Math.max(...panels.map(p=>p.firstElementChild.closest('.panel').offsetHeight));
+  pin=!calm&&tallest+66+64+(tall.matches?H*.25:0)<=H;
+  work.classList.toggle('pin',pin);
+  const pad=parseFloat(getComputedStyle(track).paddingLeft);off=panels.map(p=>p.offsetLeft-panels[0].offsetLeft);
+  span=pin?H*.8*(panels.length-1):0;if(pin)work.style.height=H+span+'px';
+  topY=work.getBoundingClientRect().top+scrollY;edges=areas.map(a=>a.getBoundingClientRect().bottom+scrollY);
+};
+const soft=f=>f*.35+.65*f*f*(3-2*f);
+const place=()=>{
+  if(pin){
+    const q=Math.max(0,Math.min(1,(scrollY-topY)/span))*(panels.length-1),i=Math.min(Math.floor(q),panels.length-2),f=soft(q-i);
+    sub=i+f;shift=off[i]+(off[i+1]-off[i])*f;track.style.transform=`translate3d(${-shift}px,0,0)`;
+  }else{
+    const x=track.scrollLeft;let i=0;while(i<panels.length-2&&x>=off[i+1])i++;
+    sub=i+Math.max(0,Math.min(1,(x-off[i])/(off[i+1]-off[i])));
+    if(x>=track.scrollWidth-track.clientWidth-2)sub=panels.length-1;
+  }
+  const n=Math.round(sub);if(n!=shown){shown=n;$('#where').textContent=n?`${n} of ${cardsIn.length}: ${cardsIn[n-1].querySelector('h3').textContent}`:`${cardsIn.length} projects`;$('#prev').disabled=!n;$('#next').disabled=n==panels.length-1}
+};
+const show=n=>{n=Math.max(0,Math.min(panels.length-1,n));const behavior=calm?'auto':'smooth';if(pin)scrollTo({top:topY+span*n/(panels.length-1),behavior});else track.scrollTo({left:off[n],behavior})};
+$('#prev').onclick=()=>show(shown-1);$('#next').onclick=()=>show(shown+1);
+addEventListener('keydown',e=>{if(e.key!='ArrowLeft'&&e.key!='ArrowRight')return;const r=stage.getBoundingClientRect();if(r.top<H*.5&&r.bottom>H*.5){e.preventDefault();show(shown+(e.key=='ArrowRight'?1:-1))}});
+panels.forEach((p,n)=>p.addEventListener('focusin',()=>{if(pin&&Math.abs(sub-n)>.4)show(n)}));
+const goal=()=>{
+  const c=scrollY+H*.5,band=H*.34;let k=0;while(k<areas.length-1&&c>edges[k])k++;
+  if(k<areas.length-1&&edges[k]-c<band)return lastOf(k)+.5-(edges[k]-c)/band*.5;
+  if(k>0&&c-edges[k-1]<band)return first[k]-.5+(c-edges[k-1])/band*.5;
+  if(k==W0){const i=Math.floor(sub),f=sub-i;return first[k]+i+Math.max(0,Math.min(1,(f-.2)/.6))}
+  return first[k];
+};
+
+/* ---------- Particles ---------- */
+let draw=()=>{},g=0,mx=9,my=9,time=0,last=0;
+const start=()=>{
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
+  const pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,`
+attribute vec4 a,b;attribute vec2 r;
+uniform float m,T,asp,px,u;uniform vec4 oa,ob;uniform vec3 ra,rb;uniform vec2 mouse;
+varying float heat,lum;
+vec3 place(vec4 p,vec3 q){
+  vec3 v=p.xyz;
+  v.y+=q.z*(.10*sin(v.x*3.4+T*1.1)+.07*sin(v.z*4.-T*1.4+v.x*2.));
+  float c=cos(q.x),s=sin(q.x);v=vec3(v.x*c+v.z*s,v.y,v.z*c-v.x*s);
+  c=cos(q.y);s=sin(q.y);return vec3(v.x,v.y*c-v.z*s,v.y*s+v.z*c);
+}
+void main(){
+  float k=clamp(m*1.7-r.x*.7,0.,1.);k=k*k*(3.-2.*k);
+  vec3 q=mix(place(a,ra)*oa.z,place(b,rb)*ob.z,k);
+  float mid=4.*k*(1.-k);
+  q+=mid*.42*vec3(sin(r.x*41.+T*.7),cos(r.y*53.+T*.9),sin(r.x*77.+r.y*20.));
+  q+=.007*vec3(sin(T*1.7+r.x*90.),cos(T*1.5+r.y*80.),0.);
+  float d=4.2/max(.6,4.2-q.z);
+  vec2 c=q.xy*d*u;c.x/=asp;c+=mix(oa.xy,ob.xy,k);
+  vec2 w=c-mouse;w.x*=asp;float f=exp(-dot(w,w)*26.);w=normalize(w+1e-4)*f*.09;w.x/=asp;c+=w;
+  gl_Position=vec4(c,0.,1.);
+  heat=mix(a.w,b.w,k);
+  lum=mix(oa.w,ob.w,k)*(.55+.45*smoothstep(-1.,1.,q.z))*(.8+.2*sin(T*2.4+r.y*70.));
+  gl_PointSize=px*(1.3+2.1*r.y*r.y+heat*.9)*d;
+}`));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`
+precision mediump float;varying float heat,lum;uniform vec3 g[4];
+void main(){
+  float d=length(gl_PointCoord-.5)*2.;float s=1.-smoothstep(.25,1.,d);
+  vec3 c=mix(g[0],g[1],smoothstep(.0,.4,heat));c=mix(c,g[2],smoothstep(.35,.7,heat));c=mix(c,g[3],smoothstep(.75,1.,heat));
+  gl_FragColor=vec4(c*s*lum*(.55+heat*.55),1.);
+}`));
+  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));gl.useProgram(pr);
+  const U=n=>gl.getUniformLocation(pr,n),un={};for(const n of['m','T','asp','px','u','oa','ob','ra','rb','mouse'])un[n]=U(n);
+  gl.uniform3fv(U('g'),GLOW.flat());gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.clearColor(0,0,0,1);
+  const buf={},load=n=>{const key=n;if(!buf[key]){const b=buf[key]=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,SHAPES[key][0](),gl.STATIC_DRAW)}return buf[key]};
+  const la=gl.getAttribLocation(pr,'a'),lb=gl.getAttribLocation(pr,'b'),lr=gl.getAttribLocation(pr,'r');
+  const rnd=new Float32Array(N*2);for(let i=0;i<N*2;i++)rnd[i]=R();
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,rnd,gl.STATIC_DRAW);gl.enableVertexAttribArray(lr);gl.vertexAttribPointer(lr,2,gl.FLOAT,false,0,0);
+  gl.enableVertexAttribArray(la);gl.enableVertexAttribArray(lb);
+
+  let D=1;
+  const size=()=>{D=Math.min(devicePixelRatio||1,2);const w=innerWidth*D|0,h=innerHeight*D|0;if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}};
+  const scale=()=>tall.matches?Math.min(.46,.74*W/H):Math.min(.74,.46*W/H);
+  const spot=s=>{
+    const q=SHAPES[s.name],z=q[6],n=s.name,T=tall.matches;
+    if(n=='dawn')return[0,T?-1.5:-1.8,z*(T?1.3:1),.8];
+    if(n=='flow'){const b=s.el.getBoundingClientRect();return[Math.max(-3,(b.left-W*.05)/W*1.2),T?.3:-.5,z,.9]}
+    if(s.area==work){
+      const b=s.el.firstElementChild.getBoundingClientRect(),p=s.el.getBoundingClientRect();
+      if(T)return[(b.left+b.width/2)/W*2-1,1-(66+Math.max(60,b.top-66)/2)/H*2,Math.min(z*.92,Math.max(60,Math.min(b.top-90,H*.42))/2/(1.12*scale()*H/2)),1];
+      const slot=p.right-b.right,k=Math.min(z,(slot-30)/2/(q[7]*scale()*H/2));
+      return[(b.right+slot/2)/W*2-1,1-(b.top+b.height/2)/H*2,k,1];
+    }
+    if(T)return[0,n=='sun'?.46:.4,z*.92,1];
+    return[s.right?.5:-.5,-.02,z,1];
+  };
+  const spin=s=>{const q=SHAPES[s.name];return[q[3]+time*q[1]+Math.sin(time*.5)*q[2],q[4],q[5]]};
+  draw=()=>{
+    size();
+    const i=Math.max(0,Math.min(Math.floor(g),stops.length-1)),j=Math.min(i+1,stops.length-1),A=stops[i],B=stops[j],asp=W/H;
+    gl.bindBuffer(gl.ARRAY_BUFFER,load(A.name));gl.vertexAttribPointer(la,4,gl.FLOAT,false,0,0);
+    gl.bindBuffer(gl.ARRAY_BUFFER,load(B.name));gl.vertexAttribPointer(lb,4,gl.FLOAT,false,0,0);
+    gl.uniform1f(un.m,g-i);gl.uniform1f(un.T,time);gl.uniform1f(un.asp,asp);gl.uniform1f(un.px,D*Math.max(.72,Math.min(1.25,Math.min(W*(tall.matches?1.5:.75),H)/800)));
+    gl.uniform1f(un.u,scale());gl.uniform2f(un.mouse,mx,my);
+    gl.uniform4fv(un.oa,spot(A));gl.uniform4fv(un.ob,spot(B));gl.uniform3fv(un.ra,spin(A));gl.uniform3fv(un.rb,spin(B));
+    gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.POINTS,0,N);
+  };
+  /* Prepare the later shapes while the visitor reads, so that scrolling stays smooth. */
+  let n=0;const next=()=>{if(n<stops.length){load(stops[n++].name);setTimeout(next,60)}};if(!calm)setTimeout(next,500);
+};
+const plain=()=>{cv.style.background='radial-gradient(circle at 75% 45%,#ffd071 0,#ff8a1e 14%,#5a2202 27%,#000 44%)'};
+if(gl){try{start()}catch(e){console.error(e);draw=()=>{};plain()}}else plain();
+
+const still=()=>{place();g=goal();draw()};
+const again=()=>{measure();still()};
+measure();still();
+let wide=innerWidth,high=innerHeight;
+addEventListener('resize',()=>{if(innerWidth!=wide||Math.abs(innerHeight-high)>120){wide=innerWidth;high=innerHeight;again()}else{W=innerWidth;H=innerHeight;if(calm)still()}});
+document.fonts?.ready.then(again);addEventListener('load',again);
+if(calm){time=2;still();addEventListener('scroll',still,{passive:true});track.addEventListener('scroll',still,{passive:true})}
+else{
+  addEventListener('pointermove',e=>{if(e.pointerType!='touch'){mx=e.clientX/W*2-1;my=1-e.clientY/H*2}});
+  document.addEventListener('pointerleave',()=>{mx=my=9});
+  const frame=now=>{
+    const dt=Math.min(.05,(now-last)/1000);last=now;
+    if(!document.hidden){time+=dt;place();const t=goal();g+=(t-g)*Math.min(1,dt*6);if(Math.abs(t-g)<.0008)g=t;draw()}
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(t=>{last=t;frame(t)});
+}
+
+/* ---------- Skills conveyor ---------- */
+const SKILLS=[['Python','PyTorch','LangGraph','LangChain','RAG','LLM agents','Hugging Face','OpenAI API','Gemini','YOLOv8','OpenCV','Vision Transformers','ONNX','TensorFlow','AWS Lambda','Docker','FastAPI'],
+  ['scikit-learn','Keras','Groq','Embeddings','Prompt engineering','LLM-as-a-judge','EfficientNet','ConvNeXt','pandas','NumPy','SQL','C++','Elasticsearch','AWS EC2','SQS','S3','DynamoDB','API Gateway','CI/CD','Git','Linux','Power BI','Qlik Sense','n8n','UiPath','Claude Code','Cursor','GitHub Copilot']];
+const belt=$('#skills'),list=a=>a.map(t=>`<li>${t}</li>`).join('');
+belt.innerHTML=SKILLS.map(a=>`<div><ul>${list(a)}</ul><ul aria-hidden="true">${list(a)}</ul></div>`).join('');
+belt.addEventListener('click',()=>belt.classList.toggle('still'));measure();
+
+const copy=document.getElementById('copy');
+copy.onclick=async()=>{
+  try{await navigator.clipboard.writeText('moizfarooqui221@gmail.com');copy.textContent='Email address copied'}
+  catch{copy.textContent='Select the address to copy it'}
+  setTimeout(()=>copy.textContent='Copy email address',2500);
+};
+}
+</script>
+</body>
+</html>
